@@ -98,6 +98,11 @@ ul.list{list-style:none;padding:0;margin:0}ul.list li{display:flex;gap:10px;alig
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2d6b;color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;max-width:92vw;text-align:center}
 .toast.show{opacity:1}
 .mute{color:var(--mute)}.center{text-align:center}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font:400 14px "Lilita One",sans-serif;text-transform:uppercase;color:var(--mute);padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px dotted var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}tr.zero{opacity:.55}
+.rk{font:400 20px "Lilita One",sans-serif;color:var(--blue);width:2.5em}.vt{white-space:nowrap;width:150px}.vt b{margin-left:8px}
+.recap .bar{display:inline-block;vertical-align:middle;width:90px;height:10px;border-radius:9px;background:var(--lilac);overflow:hidden}.recap .bar i{display:block;height:100%;background:var(--mint)}
+@media(max-width:600px){.recap thead{display:none}.recap tr{display:grid;grid-template-columns:2.5em 1fr;padding:8px 0;border-bottom:1px dotted var(--line)}.recap td{border:0;padding:3px 4px}.recap td.rk{grid-row:span 4}.recap .vt{width:auto}}
 footer{background:var(--blue);color:#e4d6ec;font-size:15px;text-align:center}
 @media(min-width:1100px){.q-car{grid-column:span 2}}
 @media(max-width:600px){.me{margin-inline-start:0;width:100%}.hero{padding-top:60px}.round{width:130px;height:130px;font-size:18px}.act{grid-template-columns:1fr}}
@@ -193,7 +198,7 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <div class="card"><div class="mute">En cuisine</div><div class="big" id="cookers">Personne encore</div></div>
 <div class="card"><div class="mute">Ont tenté de fuir la cuisine</div><div class="big" id="plonge">Personne encore</div></div>
 <div class="card"><div class="mute">Régimes et aversions</div><div id="diets">Aucun signalé.</div></div></div>
-<h3 style="font-size:28px;margin-top:34px">Le podium des activités</h3><div class="pod" id="podList" style="margin-top:10px"></div>
+<h3 style="font-size:28px;margin-top:34px">Le récap des votes d'activités</h3><p style="color:#e4d6ec;margin:4px 0 12px">Toutes les activités, de la plus votée à la moins votée.</p><div class="card recap" style="color:var(--ink);padding:8px 18px"><table><thead><tr><th>#</th><th>Activité</th><th>Où</th><th>Votes</th><th>Qui a voté</th></tr></thead><tbody id="podList"></tbody></table></div>
 </div></section>
 <div class="scal"></div>
 
@@ -319,8 +324,8 @@ const star='<svg viewBox="0 0 24 24" class="spark"><use href="#sp"/></svg>';
 function rActs(){const user=S.acts.map(a=>({id:'u-'+a.id,t:a.title,d:a.desc,by:a.by}));
 $('acts').innerHTML=ACTS.map(c=>`<div class="cat">${star}<h3 style="font-size:28px">${c.cat}</h3></div><div class="acts">${c.items.map(a=>card(a,'acts')).join('')}</div>`).join('')+
 `<div class="cat">${star}<h3 style="font-size:28px">Vos propositions</h3></div><div class="acts">${user.length?user.map(a=>card(a,'acts')).join(''):'<p class="mute">Aucune pour l\'instant. Le questionnaire et le formulaire ci‑dessous les ajoutent ici.</p>'}</div>`;
-const top=ALLACTS().map(a=>({...a,n:voters('acts',a.id).length})).filter(a=>a.n).sort((x,y)=>y.n-x.n).slice(0,3);
-$('podList').innerHTML=top.length?top.map((a,i)=>`<div><b>${i+1}</b><h3 style="margin:6px 0">${esc(a.t)}</h3>${a.n} vote${a.n>1?'s':''}</div>`).join(''):'<div>Pas encore de vote. Coche des cases plus haut !</div>'}
+const rows=[...ACTS.flatMap(c=>c.items.map(a=>({...a,cat:c.cat}))),...S.acts.map(a=>({id:'u-'+a.id,t:a.title,cat:'Vos propositions'}))].map(a=>({...a,v:voters('acts',a.id)})).sort((x,y)=>y.v.length-x.v.length||x.t.localeCompare(y.t,'fr'));const mx=Math.max(1,S.people.length,...rows.map(r=>r.v.length));
+$('podList').innerHTML=rows.map((a,i)=>`<tr class="${a.v.length?'':'zero'}"><td class="rk">${a.v.length?1+rows.filter(r=>r.v.length>a.v.length).length:'·'}</td><td><b>${esc(a.t)}</b></td><td class="src">${esc(a.cat==='Sortir dans le coin'?(a.r||'Dans le coin'):a.cat==='À la maison'?'À la maison':'Proposition')}</td><td class="vt"><span class="bar"><i style="width:${a.v.length/mx*100}%"></i></span><b>${a.v.length}</b></td><td>${a.v.length?a.v.map(x=>`<span class="chip">${esc(x)}</span>`).join(''):'<span class="src">Personne pour l\'instant</span>'}</td></tr>`).join('')}
 function rMeals(){const c=S.people.filter(p=>p.cook).map(p=>p.name),pl=S.people.filter(p=>p.fled).map(p=>p.name);
 $('cookers').textContent=c.length?c.join(', '):'Personne encore';$('plonge').textContent=pl.length?pl.join(', '):'Personne encore';
 const d=S.people.filter(p=>p.diet);$('diets').innerHTML=d.length?d.map(p=>`<b>${esc(p.name)}</b> : ${esc(p.diet)}`).join('<br>'):'Aucun signalé.';
