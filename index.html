@@ -123,7 +123,7 @@ footer{background:var(--blue);color:#e4d6ec;font-size:15px;text-align:center}
 <svg class="deco spark float" style="width:28px;top:30%;right:28%;animation-delay:-4s" viewBox="0 0 24 24"><use href="#sp"/></svg>
 <div class="wrap">
 <h1>2027</h1>
-<p class="sub">Le QG du réveillon à Beausemblant. Sept ami·es, une maison, du jeudi 31 décembre au samedi 2 janvier. Il ne manque plus que tes réponses.</p>
+<p class="sub">Le QG du réveillon à Beausemblant. Sept ami·es, une maison, du jeudi 31 décembre au brunch du samedi 2 janvier. Il ne manque plus que tes réponses.</p>
 <a class="round" href="#questionnaire">Je remplis mon dossier</a>
 <div class="count" id="count" aria-live="polite"></div>
 <a class="down" href="#intro">Descendre ↓</a>
@@ -156,10 +156,10 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <label class="opt"><input type="radio" name="arr" value="31 fin d'après-midi"><span>Fin d'après‑midi, vers 17h</span></label>
 <label class="opt"><input type="radio" name="arr" value="31 pile pour l'apéro"><span>Pile pour l'apéro, vers 19h</span></label>
 <label class="opt"><input type="radio" name="arr" value="23h59" class="warn" data-msg="N'abuse pas."><span>À 23h59, en dérapage</span></label></div><p class="warnmsg" aria-live="polite"></p></div>
-<div class="q"><h3>Tu repars à quelle heure ?</h3><p class="h">Tout le monde repart le samedi 2 janvier.</p><div class="opts">
-<label class="opt"><input type="radio" name="dep" value="Samedi matin"><span>Samedi matin, après le café</span></label>
-<label class="opt"><input type="radio" name="dep" value="Samedi après-midi" checked><span>Samedi après‑midi</span></label>
-<label class="opt"><input type="radio" name="dep" value="Samedi soir"><span>Samedi soir, dernier·e à fermer</span></label>
+<div class="q"><h3>Tu repars à quelle heure ?</h3><p class="h">Départ prévu le samedi 2 janvier, après le brunch.</p><div class="opts">
+<label class="opt"><input type="radio" name="dep" value="Avant le brunch"><span>Avant le brunch, je file tôt</span></label>
+<label class="opt"><input type="radio" name="dep" value="Juste après le brunch" checked><span>Juste après le brunch</span></label>
+<label class="opt"><input type="radio" name="dep" value="Après le rangement"><span>Je reste aider à ranger</span></label>
 <label class="opt"><input type="radio" name="dep" value="On me sortira de force" class="warn" data-msg="Tu as une vie ?"><span>On me sortira de force</span></label></div><p class="warnmsg" aria-live="polite"></p></div>
 <div class="q"><h3>Toi et la cuisine</h3><p class="h">Une seule réponse possible. Enfin, en théorie.</p>
 <div class="arena" id="arena"><button type="button" class="mint" id="cookYes">Je veux participer</button><button type="button" class="ghost" id="cookNo">Je suis nul·le en cuisine</button></div>
@@ -212,7 +212,7 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <h2>Infos pratiques</h2>
 <div class="cards" style="margin-top:16px">
 <div class="card"><div class="mute">Adresse</div><div class="big">Rue du Monument<br>26240 Beausemblant</div><p><a href="https://www.openstreetmap.org/search?query=Rue%20du%20Monument%2C%2026240%20Beausemblant" target="_blank" rel="noopener">Voir sur la carte</a></p></div>
-<div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. après‑midi → samedi 2 janv.</div></div>
+<div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. après‑midi → samedi 2 janv. après le brunch</div></div>
 <div class="card"><div class="mute">Qui ramène quoi</div><div id="bringSum">Rien de coché pour l'instant.</div></div>
 <div class="card"><div class="mute">Covoiturage</div><div id="carSum">Personne ne s'est signalé.</div></div>
 </div>
@@ -314,7 +314,7 @@ function rWho(){const n=S.people.length;$('nbTxt').textContent=`${n} sur 7 ${n>1
 const cs=['#e4d6ec','#79d99c','#f6f1e3'];
 $('who').innerHTML=S.people.map((p,i)=>`<div class="flower" style="--c:${cs[i%3]}" title="${esc(p.arr+' · '+p.dep)}">${esc(p.name)}</div>`).join('')+Array.from({length:Math.max(0,7-n)},()=>'<div class="flower empty">?</div>').join('');
 const fete=n?(S.people.reduce((s,p)=>s+(+p.fete||3),0)/n):0;
-$('stats').innerHTML=n?`<div><b>${fete.toFixed(1)}</b><br>niveau de fête moyen sur 5</div><div><b>${S.people.filter(p=>p.cook).length}</b><br>en cuisine</div><div><b>${S.people.filter(p=>p.dep==='Samedi soir'||p.dep==='On me sortira de force').length}</b><br>restent jusqu'au samedi soir</div>`:''}
+$('stats').innerHTML=n?`<div><b>${fete.toFixed(1)}</b><br>niveau de fête moyen sur 5</div><div><b>${S.people.filter(p=>p.cook).length}</b><br>en cuisine</div><div><b>${S.people.filter(p=>p.dep==='Après le rangement'||p.dep==='On me sortira de force').length}</b><br>restent pour ranger</div>`:''}
 let pend={acts:{},meals:{}};
 const pendInfo=()=>{const n=Object.keys(pend.acts).length+Object.keys(pend.meals).length;$('pendTxt').textContent=n?`${n} choix en attente : clique ici pour tout valider.`:'Dernière étape : tout est enregistré quand tu cliques ici.'};
 function card(a,kind){const v=voters(kind,a.id),mine=a.id in pend[kind]?pend[kind][a.id]:!!(myVotes()[kind]||{})[a.id];
