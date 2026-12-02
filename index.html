@@ -123,7 +123,7 @@ footer{background:var(--blue);color:#e4d6ec;font-size:15px;text-align:center}
 <svg class="deco spark float" style="width:28px;top:30%;right:28%;animation-delay:-4s" viewBox="0 0 24 24"><use href="#sp"/></svg>
 <div class="wrap">
 <h1>2027</h1>
-<p class="sub">Le QG du réveillon à Beausemblant. Sept ami·es, une maison, du 31 décembre au 2 ou 3 janvier. Il ne manque plus que tes réponses.</p>
+<p class="sub">Le QG du réveillon à Beausemblant. Sept ami·es, une maison, du jeudi 31 décembre au samedi 2 janvier. Il ne manque plus que tes réponses.</p>
 <a class="round" href="#questionnaire">Je remplis mon dossier</a>
 <div class="count" id="count" aria-live="polite"></div>
 <a class="down" href="#intro">Descendre ↓</a>
@@ -151,13 +151,15 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <form id="pForm">
 <div class="qgrid">
 <div class="q"><h3>Comment on t'appelle ?</h3><p class="h">Celui ou celle qu'on criera à minuit.</p><input id="pName" required maxlength="30" autocomplete="given-name" placeholder="Ton prénom"></div>
-<div class="q"><h3>Tu débarques quand ?</h3><p class="h">Le 31 tombe un jeudi.</p><div class="opts" data-name="arr">
-<label class="opt"><input type="radio" name="arr" value="31 après-midi" checked><span>31 après‑midi, frais·che</span></label>
-<label class="opt"><input type="radio" name="arr" value="31 pile pour l'apéro"><span>Pile pour l'apéro</span></label>
+<div class="q"><h3>Tu débarques à quelle heure ?</h3><p class="h">Le jeudi 31 décembre, à partir de l'après‑midi.</p><div class="opts" data-name="arr">
+<label class="opt"><input type="radio" name="arr" value="31 début d'après-midi" checked><span>Début d'après‑midi, vers 14h</span></label>
+<label class="opt"><input type="radio" name="arr" value="31 fin d'après-midi"><span>Fin d'après‑midi, vers 17h</span></label>
+<label class="opt"><input type="radio" name="arr" value="31 pile pour l'apéro"><span>Pile pour l'apéro, vers 19h</span></label>
 <label class="opt"><input type="radio" name="arr" value="23h59" class="warn" data-msg="N'abuse pas."><span>À 23h59, en dérapage</span></label></div><p class="warnmsg" aria-live="polite"></p></div>
-<div class="q"><h3>Et tu repars ?</h3><p class="h">Le 3 janvier est un dimanche.</p><div class="opts">
-<label class="opt"><input type="radio" name="dep" value="2 janv."><span>Le 2 janvier</span></label>
-<label class="opt"><input type="radio" name="dep" value="3 janv." checked><span>Le 3 janvier</span></label>
+<div class="q"><h3>Tu repars à quelle heure ?</h3><p class="h">Tout le monde repart le samedi 2 janvier.</p><div class="opts">
+<label class="opt"><input type="radio" name="dep" value="Samedi matin"><span>Samedi matin, après le café</span></label>
+<label class="opt"><input type="radio" name="dep" value="Samedi après-midi" checked><span>Samedi après‑midi</span></label>
+<label class="opt"><input type="radio" name="dep" value="Samedi soir"><span>Samedi soir, dernier·e à fermer</span></label>
 <label class="opt"><input type="radio" name="dep" value="On me sortira de force" class="warn" data-msg="Tu as une vie ?"><span>On me sortira de force</span></label></div><p class="warnmsg" aria-live="polite"></p></div>
 <div class="q"><h3>Toi et la cuisine</h3><p class="h">Une seule réponse possible. Enfin, en théorie.</p>
 <div class="arena" id="arena"><button type="button" class="mint" id="cookYes">Je veux participer</button><button type="button" class="ghost" id="cookNo">Je suis nul·le en cuisine</button></div>
@@ -210,7 +212,7 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <h2>Infos pratiques</h2>
 <div class="cards" style="margin-top:16px">
 <div class="card"><div class="mute">Adresse</div><div class="big">Rue du Monument<br>26240 Beausemblant</div><p><a href="https://www.openstreetmap.org/search?query=Rue%20du%20Monument%2C%2026240%20Beausemblant" target="_blank" rel="noopener">Voir sur la carte</a></p></div>
-<div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. après‑midi → samedi 2 ou dimanche 3 janv.</div></div>
+<div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. après‑midi → samedi 2 janv.</div></div>
 <div class="card"><div class="mute">Qui ramène quoi</div><div id="bringSum">Rien de coché pour l'instant.</div></div>
 <div class="card"><div class="mute">Covoiturage</div><div id="carSum">Personne ne s'est signalé.</div></div>
 </div>
@@ -245,8 +247,8 @@ const FETE=['Tisane et plaid dès 22h.','Je tiens jusqu\'à minuit et demi, prom
 const ACTS=[
 {cat:'Sortir dans le coin',items:[
 {id:'palais',r:'28 min',t:'Palais idéal du Facteur Cheval',d:'Hauterives. Ouvert toute l\'année sauf le 25 déc., le 1er janv. et du 15 au 31 janv. ; en janvier de 9h30 à 16h30. Jouable le samedi 2.',s:'Guide de visite du Palais idéal',u:'https://www.facteurcheval.com'},
-{id:'choco',r:'27 min',t:'Cité du Chocolat Valrhona',d:'Tain‑l\'Hermitage. Parcours dégustation, ateliers pâtisserie sur réservation. Fermée le 1er janvier ; le dimanche, dernière entrée à 16h.',s:'Cité du Chocolat',u:'https://citeduchocolat.com'},
-{id:'cave',r:'27 min',t:'Cave de Tain et colline de l\'Hermitage',d:'Boutique ouverte le 31 déc. et les 2 et 3 janv., fermée le 1er. Dégustation au sommet de la colline sur réservation pour les groupes privés.',s:'Cave de Tain',u:'https://cavedetain.com'},
+{id:'choco',r:'27 min',t:'Cité du Chocolat Valrhona',d:'Tain‑l\'Hermitage. Parcours dégustation, ateliers pâtisserie sur réservation. Fermée le 1er janvier, ouverte le samedi 2.',s:'Cité du Chocolat',u:'https://citeduchocolat.com'},
+{id:'cave',r:'27 min',t:'Cave de Tain et colline de l\'Hermitage',d:'Boutique ouverte le 31 déc. et le samedi 2 janv., fermée le 1er. Dégustation au sommet de la colline sur réservation pour les groupes privés.',s:'Cave de Tain',u:'https://cavedetain.com'},
 {id:'lumieres',r:'25 min',t:'Safari de Peaugres et Lumières Sauvages',d:'Wow Safari Peaugres (Ardèche) : sculptures lumineuses à la nuit tombée. Du 21 déc. 2026 au 3 janv. 2027, le parc est annoncé ouvert tous les jours de 11h à 20h, festival compris. Entrée impossible après 16h.',s:'Ardèche Grand Air',u:'https://www.ardechegrandair.com/activites/206103_safari-de-peaugres/'},
 {id:'diane',r:'Saint‑Vallier, à côté',t:'Jeu de piste à Saint‑Vallier',d:'« Les bijoux de Diane de Poitiers », gratuit sur l\'application Baludik, départ du Champ de Mars.',s:'Baludik',u:'https://baludik.fr/parcours/5122-the-jewels-of-diane-de-poitiers/'},
 {id:'viarhona',r:'Saint‑Vallier, à côté',t:'Balade ou vélo sur la ViaRhôna',d:'Voie verte le long du Rhône entre Sablons, Saint‑Vallier et Sarras. Idéal pour la promenade digestive.',s:'France Vélo Tourisme',u:'https://www.francevelotourisme.com/itineraire/viarhona-eurovelo-17/sablons-tournon-sur-rhone'},
@@ -266,7 +268,7 @@ const ACTS=[
 const ALLACTS=()=>[...ACTS.flatMap(c=>c.items),...S.acts.map(a=>({id:'u-'+a.id,t:a.title,d:a.desc,by:a.by}))];
 
 /* habillage */
-const tk='On s\'organise enfin ★ 31 déc. → 3 janv. ★ Beausemblant ★ Champagne et plaids ★ ';$('tick').textContent=tk.repeat(6);$('tick2').textContent='3, 2, 1… bonne année les ami·es ★ Champagne au frais ★ Paillettes en option ★ '.repeat(6);
+const tk='On s\'organise enfin ★ 31 déc. → 2 janv. ★ Beausemblant ★ Champagne et plaids ★ ';$('tick').textContent=tk.repeat(6);$('tick2').textContent='3, 2, 1… bonne année les ami·es ★ Champagne au frais ★ Paillettes en option ★ '.repeat(6);
 const target=Date.UTC(2026,11,31,23,0,0);
 const tick=()=>{const d=Math.max(0,target-Date.now()),j=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60;
 $('count').innerHTML=d?[[j,'jours'],[h,'heures'],[m,'minutes']].map(([v,l],i)=>`<div class="flower" style="--c:${['#e4d6ec','#79d99c','#f6f1e3'][i]}"><div><b>${v}</b><span>${l}</span></div></div>`).join(''):'<div class="flower" style="--c:#79d99c;width:180px;height:180px"><b>Bonne année</b></div>'};
@@ -304,7 +306,7 @@ const voters=(kind,id)=>S.votes.filter(v=>(v[kind]||{})[id]).map(v=>v.name);
 function rMe(){const n=names();if(me&&!n.includes(me))n.unshift(me);
 $('meSel').innerHTML='<option value="">Choisir…</option>'+n.map(x=>`<option${x===me?' selected':''}>${esc(x)}</option>`).join('');
 const p=S.people.find(p=>p.name===me);if(!p||$('pForm').contains(document.activeElement))return;
-$('pName').value=p.name;const set=(n,v)=>document.querySelectorAll(`[name=${n}]`).forEach(i=>i.checked=Array.isArray(v)?v.includes(i.value):i.value===v);
+$('pName').value=p.name;const set=(n,v)=>{const l=[...document.querySelectorAll(`[name=${n}]`)];if(!Array.isArray(v)&&!l.some(i=>i.value===v))return;l.forEach(i=>i.checked=Array.isArray(v)?v.includes(i.value):i.value===v)};
 set('arr',p.arr);set('dep',p.dep);warns();set('car',p.car);set('skills',p.skills||[]);set('bring',p.bring||[]);
 $('pBringOther').value=p.bringOther||'';$('pDiet').value=p.diet||'';$('pFete').value=p.fete||3;$('feteTxt').textContent=FETE[(p.fete||3)-1];$('pSeats').value=p.seats||'';
 if(p.fled&&!fled){flee=5;no.textContent='Bon, d\'accord…';hide()}if(p.cook)setCook('oui')}
@@ -312,7 +314,7 @@ function rWho(){const n=S.people.length;$('nbTxt').textContent=`${n} sur 7 ${n>1
 const cs=['#e4d6ec','#79d99c','#f6f1e3'];
 $('who').innerHTML=S.people.map((p,i)=>`<div class="flower" style="--c:${cs[i%3]}" title="${esc(p.arr+' · '+p.dep)}">${esc(p.name)}</div>`).join('')+Array.from({length:Math.max(0,7-n)},()=>'<div class="flower empty">?</div>').join('');
 const fete=n?(S.people.reduce((s,p)=>s+(+p.fete||3),0)/n):0;
-$('stats').innerHTML=n?`<div><b>${fete.toFixed(1)}</b><br>niveau de fête moyen sur 5</div><div><b>${S.people.filter(p=>p.cook).length}</b><br>en cuisine</div><div><b>${S.people.filter(p=>p.dep==='3 janv.'||p.dep==='On me sortira de force').length}</b><br>restent jusqu'au 3</div>`:''}
+$('stats').innerHTML=n?`<div><b>${fete.toFixed(1)}</b><br>niveau de fête moyen sur 5</div><div><b>${S.people.filter(p=>p.cook).length}</b><br>en cuisine</div><div><b>${S.people.filter(p=>p.dep==='Samedi soir'||p.dep==='On me sortira de force').length}</b><br>restent jusqu'au samedi soir</div>`:''}
 let pend={acts:{},meals:{}};
 const pendInfo=()=>{const n=Object.keys(pend.acts).length+Object.keys(pend.meals).length;$('pendTxt').textContent=n?`${n} choix en attente : clique ici pour tout valider.`:'Dernière étape : tout est enregistré quand tu cliques ici.'};
 function card(a,kind){const v=voters(kind,a.id),mine=a.id in pend[kind]?pend[kind][a.id]:!!(myVotes()[kind]||{})[a.id];
